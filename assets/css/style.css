@@ -1,29 +1,30 @@
 :root {
-    --primary-color: #ec1f55;
-    --text-color: #333;
+    --primary-color: #ec1f55; /* Biến CSS (custom property) dùng cho màu chủ đạo */
+    --text-color: #333;  /* Biến màu chữ mặc định */
   }
   
-  * {
-    padding: 0;
-    margin: 0;
-    box-sizing: inherit;
+  * { /* Reset nhẹ + kế thừa box-sizing từ html */
+    padding: 0;  /* Xóa padding mặc định */
+    margin: 0;  /* Xóa margin mặc định */
+    box-sizing: inherit;  /* Dùng box-sizing từ phần tử cha (html ở dưới) */
   }
   
-  body {
-    background: url("https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg");
-    background-repeat: no-repeat;
-    background-size: cover;
+  body { 
+      /* Ảnh nền toàn trang */
+    background: url("https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg"); 
+    background-repeat: no-repeat;  /* Không lặp ảnh */
+    background-size: cover;   /* Phủ kín màn hình, cắt bớt nếu cần để lấp đầy */
   }
   
   html {
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;  /* Tính width/height gồm cả border+padding (quản lý layout dễ hơn) */
+    font-family: "Poppins", sans-serif; /* Font chữ mặc định toàn trang */
   }
   
-  .player {
-    position: relative;
-    max-width: 480px;
-    margin: 0 auto;
+  .player { 
+    position: relative;   /* Làm mốc cho phần tử con nếu cần position tuyệt đối */
+    max-width: 480px;      /* Chiều rộng tối đa (định khung app trên màn nhỏ) */
+    margin: 0 auto;  /* Căn giữa theo chiều ngang */
   }
   
   /* .player .icon-pause {
@@ -39,44 +40,46 @@
   } */
   
   .dashboard {
-    padding: 16px 16px 14px;
-    background-color: #fff;
-    position: fixed;
-    top: 8%;
-    width: 100%;
-    max-width: 480px;
-    border-bottom: 1px solid #ebebeb;
-    border-radius: 8px;
+    padding: 16px 16px 14px;  /* Khoảng đệm trong thẻ */
+    background-color: #fff;   /* Nền trắng cho panel chính */
+    position: fixed;    /* Cố định trên màn hình (không scroll theo trang) */
+    top: 8%;   /* Cách mép trên 8% chiều cao viewport */
+    width: 100%;  /* Rộng full theo khung cha */
+    max-width: 480px;  /* Giới hạn giống .player để căn giữa khớp nhau */
+    border-bottom: 1px solid #ebebeb;  /* Gợi viền ngăn với playlist */
+    border-radius: 8px; /* Bo góc panel */
   }
   
-  header {
-    text-align: center;
-    margin-bottom: 10px;
+  header { 
+    text-align: center;  /* Căn giữa tiêu đề */
+    margin-bottom: 10px;  /* Cách dưới một chút */
   }
   
   header h4 {
-    color: var(--primary-color);
-    font-size: 14px;
+    color: var(--primary-color); /* Màu nhấn cho “Now playing” */
+    font-size: 14px; 
   }
   
   header h2 {
-    color: #585858;
+    color: #585858;  /* Màu nhạt hơn cho tên bài */
     font-size: 20px;
   }
   
   /* CD */
   .cd {
-    display: flex;
-    margin: auto;
-    width: 200px;
+    display: flex; /* Dùng flex để dễ căn giữa con nếu cần */
+    margin: auto;  /* Tự căn giữa khối CD trong dashboard */
+    width: 200px;  /* Kích thước CD (chiều rộng); chiều cao do con quyết định */
+}
   }
-  
+   
   .cd-border {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    padding: 4px;
-    background: conic-gradient(
+    border-radius: 50%;  /* Bo tròn viền ngoài để thành vòng tròn */
+    padding: 4px;   /* Độ dày viền “ảo” */
+     /* Viền dạng gradient tròn (quét theo góc 0→360deg) tạo cảm giác viền CD */
+    background: conic-gradient( 
       from 0deg,
       var(--primary-color),
       transparent,
@@ -86,77 +89,78 @@
   
   .cd-thumb {
     width: 100%;
-    padding-top: 100%;
-    border-radius: 50%;
-    background-color: #333;
-    background-size: cover;
-    background-position: center;
+    padding-top: 100%;   /* Tỉ lệ 1:1 (trick: chiều cao = 100% chiều rộng) -> hình vuông */
+    border-radius: 50%; /* Bo tròn -> thành hình tròn */
+    background-color: #333;   /* Màu nền fallback nếu chưa có ảnh */
+    background-size: cover;  /* Ảnh bìa phủ kín hình tròn */
+    background-position: center;   /* Lấy trung tâm ảnh */
     background-repeat: no-repeat;
-    margin: auto;
+    margin: auto;   /* Căn giữa trong .cd-border */
   }
   
   /* CONTROL */
-  .control {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 18px 0 8px 0;
-    cursor: pointer;
+  .control { 
+    display: flex; /* Hàng ngang các nút */
+    align-items: center;  /* Căn giữa theo trục dọc */
+    justify-content: space-around; /* Giãn đều khoảng cách các nút */
+    padding: 18px 0 8px 0;   /* Trên 18px, dưới 8px */
+    cursor: pointer;  /* Trỏ chuột dạng “có thể bấm” cho khu vực nút */
   }
   
   .control .btn {
-    color: #666;
-    padding: 18px;
-    font-size: 18px;
+    color: #666;  /* Màu icon mặc định */
+    padding: 18px; /* Vùng bấm rộng, dễ click */
+    font-size: 18px; /* Kích thước icon */
   }
   
   .btn-repeat:hover,
   .btn-prev:hover,
   .btn-next:hover,
   .btn-random:hover {
-    color: var(--primary-color);
+    color: var(--primary-color);  /* Đổi màu khi hover các nút phụ */
   }
   
-  .control .btn.active {
-    color: var(--primary-color);
+  .control .btn.active { 
+    color: var(--primary-color);   /* Trạng thái bật (loop/random) */
   }
   
   .control .btn-toggle-play {
-    width: 56px;
+    width: 56px; /* Nút play/pause nổi bật hơn */
     height: 56px;
-    border-radius: 50%;
-    font-size: 24px;
-    color: #fff;
+    border-radius: 50%; /* Hình tròn */
+    font-size: 24px;   /* Icon to hơn */
+    color: #fff;  /* Icon màu trắng */
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--primary-color);
+    background-color: var(--primary-color); /* Nền nút là màu chủ đạo */
   }
   
   .progress {
     width: 100%;
-    -webkit-appearance: none;
-    height: 6px;
-    background: #d3d3d3;
-    outline: none;
-    opacity: 0.7;
+    -webkit-appearance: none; /* Ẩn style mặc định (WebKit) để tự style */
+    height: 6px; /* Độ dày track */
+    background: #d3d3d3; /* Màu track */
+    outline: none; /* Bỏ viền focus mặc định */
+    opacity: 0.7;  /* Nhẹ nhàng */
     -webkit-transition: 0.2s;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s; /* Mượt khi thay đổi opacity */
   }
-  
+   /* Nút kéo (thumb) trên Chrome/Safari/Edge (WebKit/Blink) */
   .progress::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
+    -webkit-appearance: none;   /* Ẩn style mặc định của thumb */
+    appearance: none; 
     width: 16px;
     height: 16px;
-    border-radius: 50%;
+    border-radius: 50%;  /* Hình tròn */
     background: var(--primary-color);
     cursor: pointer;
-    box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
-    transition: all 0.3s ease;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.3); /* Đổ bóng nhẹ */
+    transition: all 0.3s ease; /* Hiệu ứng khi hover/active (nếu thêm) */
   }
   
-  /* Hình tròn kéo - Firefox */
+  /* Hình tròn kéo - Firefox */ /* Nút kéo (thumb) trên Firefox */
+
   .progress::-moz-range-thumb {
     width: 16px;
     height: 16px;
@@ -167,59 +171,60 @@
     box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
   }
   
-  .time {
-    display: flex;
+  .time { 
+    display: flex; /* 2 đầu trái/phải: thời gian đầu/cuối */
     justify-content: space-between;
     align-items: center;
     color: #585858;
   }
   
   .playlist {
-    margin-top: 106%;
+    margin-top: 106%;  /* “đẩy” playlist xuống dưới dashboard cố định (con số magic) */
     padding: 12px;
-    max-height: 445px;
-    overflow-y: overlay;
+    max-height: 445px; /* Giới hạn chiều cao để có vùng cuộn */
+    overflow-y: overlay;  /* Thanh cuộn chồng lên nội dung (không tiêu chuẩn, có thể rơi về auto) */
   }
-  
+
+   /* Ẩn scrollbar (WebKit) */
   .playlist::-webkit-scrollbar {
     display: none;
   }
   
   .song {
-    display: flex;
+    display: flex;  /* Item bài hát theo hàng ngang */
     align-items: center;
     margin-bottom: 12px;
     background-color: #fff;
     padding: 8px 16px;
     border-radius: 5px;
-    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1); /* Bóng nhẹ phân tách item */
   }
   
   .song.active {
-    background-color: var(--primary-color);
+    background-color: var(--primary-color);  /* Bài đang phát -> nền màu chủ đạo */
   }
   
-  .song:active {
-    opacity: 0.8;
+  .song:active { 
+    opacity: 0.8;  /* Nhấn giữ item -> feedback */
   }
   
   .song.active .option,
   .song.active .author,
   .song.active .title {
-    color: #fff;
+    color: #fff;   /* Chữ/icon trong item active chuyển trắng để tương phản */
   }
   
   .song .thumb {
     width: 44px;
     height: 44px;
-    border-radius: 50%;
+    border-radius: 50%;    /* Ảnh bìa tròn */
     background-size: cover;
     margin: 0 8px;
   }
   
   .song .body {
     flex: 1;
-    padding: 0 16px;
+    padding: 0 16px;  /* Chiếm phần còn lại (để title/author co giãn) */
   }
   
   .song .title {
@@ -229,11 +234,11 @@
   
   .song .author {
     font-size: 12px;
-    color: #999;
+    color: #999;  /* Màu phụ cho tên ca sĩ */
   }
   
   .song .option {
-    padding: 16px 8px;
+    padding: 16px 8px; /* Vùng bấm cho nút “...” */
     color: #999;
     font-size: 18px;
   }

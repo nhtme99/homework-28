@@ -1,73 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>     <!-- meta-->
+<html lang="en">    <!-- meta-->
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Player</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+<head>              <!-- meta-->    
+    <meta charset="UTF-8">      <!-- meta-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- meta-->
+    <title>Music Player</title> <!-- Tiêu đề tab - nó hiện lên ở phần phía trên công cụ tìm kiếm trên trang web-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"     
         integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w=="
-        crossorigin="anonymous" />
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/style.css">
-</head>
+        crossorigin="anonymous" />      <!-- Font Awesome (icon) từ CDN, có SRI để đảm bảo file không bị thay đổi khi truyền tải - font Icon vd như facebook, email đây chỉ là link mà từ đó trích xuất được nhiều font icon như ngôi nhà, người, -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">     <!-- Tối ưu kết nối trước tới Google Fonts để tải nhanh hơn // Dòng đó là để mở sẵn kết nối tới server Google Fonts, giúp tải font nhanh hơn và cải thiện trải nghiệm người dùng.
 
-<body>
-    <div class="player">
-        <!-- Dashboard -->
+-->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">    <!-- Nạp font Poppins với 3 trọng lượng chữ (300/400/600) -->
+    <link rel="stylesheet" href="./assets/css/style.css">  <!-- link nối với file style để connect với nhau --> 
+</head> <!-- meta-->
+
+<body> <!-- meta--> 
+    <div class="player"> <!-- THẺ CHA:  Khối bao toàn bộ trình phát nhạc, dùng class để style/JS chọn -->
+        <!-- Dashboard  (khu hiển thị chính (tiêu đề, đĩa CD, nút điều khiển, thanh tiến độ, thời gian) -->
         <div class="dashboard">
-            <!-- Header -->
+            <!-- Header -->             <!-- Header: dòng “Now playing” và tên bài đang phát -->
             <header>
-                <h4>Now playing:</h4>
-                <h2 class="playing-title">...</h2>
-            </header>
+                <h4>Now playing:</h4>              <!-- dòng đầu hiển thị - xem tại sản phẩm --> <!-- Nhãn tĩnh -->
+                <h2 class="playing-title">...</h2>             <!-- Tiêu đề bài hát động, JS sẽ thay “...” bằng tên bài -->
+            </header> 
 
-            <!-- CD -->
+            <!-- CD -->             <!-- CD: khu vực ảnh “đĩa CD” --> 
             <div class="cd">
-                <div class="cd-border">
-                    <div class="cd-thumb">
+                <div class="cd-border"> <!-- Viền đĩa (trang trí bằng CSS) -->
+                    <div class="cd-thumb"> <!-- Ảnh bìa bài hát (background-image bằng CSS/JS) -->
                     </div>
                 </div>
 
             </div>
 
-            <!-- Control -->
+            <!-- Control -->             <!-- Control: cụm nút điều khiển phát nhạc -->
             <div class="control">
-                <div class="btn btn-repeat">
-                    <i class="fas fa-redo"></i>
+                <div class="btn btn-repeat"> <!-- Nút lặp lại -->
+                    <i class="fas fa-redo"></i> <!-- Icon redo (Font Awesome) -->
                 </div>
-                <div class="btn btn-prev">
+                <div class="btn btn-prev">  <!-- Nút bài trước -->
                     <i class="fas fa-step-backward"></i>
                 </div>
-                <div class="btn btn-toggle-play">
-                    <i class="play-icon fas fa-play"></i>
+                <div class="btn btn-toggle-play"> <!-- Nút Play/Pause --> 
+                    <i class="play-icon fas fa-play"></i> <!-- Mặc định hiện icon Play; JS có thể đổi sang Pause -->
                 </div>
-                <div class="btn btn-next">
+                <div class="btn btn-next"> <!-- Nút bài sau -->
                     <i class="fas fa-step-forward"></i>
                 </div>
-                <div class="btn btn-random">
+                <div class="btn btn-random"> <!-- Nút phát ngẫu nhiên -->
                     <i class="fas fa-random"></i>
                 </div>
             </div>
-
-            <input id="progress" class="progress" type="range" value="0" step="1" min="0" max="100">
-
+            <!-- Thanh tiến độ: kiểu range để tua bài hát -->
+            <input id="progress" class="progress" type="range" value="0" step="1" min="0" max="100"> 
+            <!-- id="progress" giúp JS lấy đúng phần tử
+                 min/max 0-100: thường biểu diễn % tiến độ; JS sẽ map currentTime/duration -> % -->
+             <!-- Hiển thị thời gian -->
             <div class="time">
-                <span class="time-start">00:00</span>
-                <span class="time-end">00:00</span>
+                <span class="time-start">00:00</span>   <!-- Thời gian đã phát (JS cập nhật liên tục) -->
+                <span class="time-end">00:00</span>     <!-- Tổng thời lượng bài (JS cập nhật khi metadata sẵn sàng) -->
             </div>
-
+             <!-- Phần tử audio thực sự phát nhạc -->
             <audio id="audio" class="audio" src=""></audio>
+            <!-- id="audio" để JS điều khiển (play/pause, currentTime, duration...)
+                 src để trống: JS sẽ set đường dẫn file mp3 tương ứng bài chọn -->
         </div>
 
-        <!-- Playlist -->
+        <!-- Playlist --> <!-- Playlist: danh sách bài hát (JS sẽ render từng item vào đây) -->
         <div class="playlist">
         </div>
     </div>
-
+    <!-- Ghi nguồn thiết kế UI tham khảo (comment, không hiển thị) -->
     <!-- Design from: https://static.collectui.com/shots/3671744/musicloud-revolutionary-app-for-music-streaming-large -->
-    <script src="main.js"></script>
-</body>
 
-</html>
+    <!--HỌC VỀ DOM--- Nạp file JavaScript sau cùng để DOM sẵn sàng rồi mới gắn sự kiện/điều khiển --> 
+    <script src="main.js"></script>
+</body> <!-- meta-->
+
+</html> <!-- meta-->  <!-- Kết thúc tài liệu HTML -->  
